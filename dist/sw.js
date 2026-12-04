@@ -1,0 +1,1 @@
+self.addEventListener('install',e=>e.waitUntil(caches.open('rally-v1').then(c=>c.addAll(['/','/manifest.json','/icon.svg']))));self.addEventListener('fetch',e=>{if(e.request.method==='GET')e.respondWith(caches.match(e.request).then(r=>r||fetch(e.request).then(x=>{let copy=x.clone();caches.open('rally-v1').then(c=>c.put(e.request,copy));return x}).catch(()=>caches.match('/'))))});
